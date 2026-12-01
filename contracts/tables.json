@@ -1,0 +1,5113 @@
+[
+  {
+    "table": "admin.access_change_audit",
+    "source": "migration",
+    "defined_in": "20260930180000_role_state_location_authorization_repair.sql",
+    "columns": [
+      {
+        "column": "access_change_audit_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "target_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.role(role_id)"
+      },
+      {
+        "column": "previous_role_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "resulting_role_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_created",
+        "type": "int",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_reactivated",
+        "type": "int",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_deactivated",
+        "type": "int",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_unchanged",
+        "type": "int",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "auth.users(id)"
+      },
+      {
+        "column": "target_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "auth.users(id)"
+      }
+    ],
+    "constraints": [
+      "constraint access_change_audit_action_check check (action in ('ASSIGN', 'REMOVE'))",
+      "access_change_audit_actor_auth_user_id_fkey: FOREIGN KEY (actor_auth_user_id) references auth.users (id) on delete set null",
+      "access_change_audit_target_auth_user_id_fkey: FOREIGN KEY (target_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.app_error_code",
+    "source": "proposal",
+    "defined_in": "admin_01_app_error_registry_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "error_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.application(application_id)"
+      },
+      {
+        "column": "module",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "severity",
+        "type": "text",
+        "nullable": false,
+        "default": "'error'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sqlstate_code",
+        "type": "char(5)",
+        "nullable": false,
+        "default": "'P0001'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "user_message",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "internal_detail",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "remediation",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_retryable",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "admin.app_error_log",
+    "source": "proposal",
+    "defined_in": "admin_01_app_error_registry_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "correlation_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "error_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_error_code(error_code)"
+      },
+      {
+        "column": "context",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint uq_admin_app_error_log_correlation_id unique (correlation_id)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "admin.identity_cutover_log",
+    "source": "migration",
+    "defined_in": "20261007110000_wfo_employee_backfill.sql",
+    "columns": [
+      {
+        "column": "log_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "migration",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "kind",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "row_id",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "detail",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.integration_oauth_state",
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "state_hash",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "provider_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "auth_user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "code_verifier",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "return_origin",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "expires_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now() + interval '10 minutes'",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "integration_oauth_state_provider_code_check: CHECK (provider_code in ('GOOGLE', 'OUTLOOK'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "admin.notification",
+    "source": "proposal",
+    "defined_in": "admin_03_notifications_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "notification_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "auth_user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "auth.users(id)"
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "application_code",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "category",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "title",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "body",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "link_route",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "source_table",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "source_id",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "read_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "admin.organization_deletion_manifest",
+    "source": "migration",
+    "defined_in": "20260930210000_organization_lifecycle_status_and_deletion.sql",
+    "columns": [
+      {
+        "column": "organization_deletion_manifest_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "parent_organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "reason",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "deleted_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "descendant_organization_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "deletion_counts",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "auth_cleanup_status",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'[]'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_deletion_manifest_actor_auth_user_id_fkey: FOREIGN KEY (actor_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.organization_integration",
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "organization_integration_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "provider_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'CONNECTED'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "config",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "secret_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "secret_hint",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "connected_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "connected_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_checked_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_check_ok",
+        "type": "boolean",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_check_message",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint organization_integration_one_per_provider unique (organization_id, provider_code)",
+      "organization_integration_provider_code_check: CHECK (provider_code in ('GOOGLE', 'STRIPE', 'MAPBOX', 'OUTLOOK', 'TWILIO'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "admin.organization_owner_designation",
+    "source": "migration",
+    "defined_in": "20260927201600_d1_identity_request_integrity.sql",
+    "columns": [
+      {
+        "column": "organization_owner_designation_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "designated_by_user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "designated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "removed_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "removed_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "designated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "removed_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint uq_organization_owner_designation unique (organization_id, user_id)",
+      "constraint chk_organization_owner_designation_removal check ( (status and removed_at is null and removed_by_user_id is null) or (not status and removed_at is not null) )",
+      "organization_owner_designation_designated_by_auth_user_id_fkey: FOREIGN KEY (designated_by_auth_user_id) references auth.users (id) on delete set null",
+      "organization_owner_designation_removed_by_auth_user_id_fkey: FOREIGN KEY (removed_by_auth_user_id) references auth.users (id) on delete set null",
+      "organization_owner_designation_auth_user_id_fkey: FOREIGN KEY (auth_user_id) references auth.users (id) on delete set null",
+      "chk_organization_owner_designation_removal: CHECK ((status and removed_at is null and removed_by_auth_user_id is null) or ((not status) and removed_at is not null))",
+      "uq_organization_owner_designation: UNIQUE (organization_id, auth_user_id)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.organization_role_publication_backfill_log",
+    "source": "migration",
+    "defined_in": "20260930361000_organization_role_publication_backfill.sql",
+    "columns": [
+      {
+        "column": "log_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.role(role_id)"
+      },
+      {
+        "column": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "backfilled_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": false,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.organization_status_audit",
+    "source": "migration",
+    "defined_in": "20260930210000_organization_lifecycle_status_and_deletion.sql",
+    "columns": [
+      {
+        "column": "organization_status_audit_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "organization_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "previous_status",
+        "type": "boolean",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "new_status",
+        "type": "boolean",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "descendant_count",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "affected_user_count",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_status_audit_actor_auth_user_id_fkey: FOREIGN KEY (actor_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.organization_theme_settings",
+    "source": "migration",
+    "defined_in": "20260915000000_organization_theme_system.sql",
+    "columns": [
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "theme_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.themes(theme_id)"
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_code",
+        "type": "text",
+        "nullable": false,
+        "default": "'ALL'",
+        "primary_key": true,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_theme_settings_updated_by_auth_user_id_fkey: FOREIGN KEY (updated_by_auth_user_id) references auth.users (id) on delete set null",
+      "organization_theme_settings_application_code_check: CHECK (application_code = 'ALL' or application_code ~ '^[A-Z][A-Z0-9_]*$')",
+      "organization_theme_settings_pkey: PRIMARY KEY (organization_id, application_code)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.platform_provider",
+    "source": "migration",
+    "defined_in": "20260927200000_platform_provider_identity.sql",
+    "columns": [
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "singleton",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "designated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint platform_provider_pkey primary key (singleton)",
+      "constraint platform_provider_singleton check (singleton)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.role_convergence_log",
+    "source": "migration",
+    "defined_in": "20261007105000_role_convergence_matrices.sql",
+    "columns": [
+      {
+        "column": "log_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "migration",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "kind",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "row_id",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "detail",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.themes",
+    "source": "migration",
+    "defined_in": "20260915000000_organization_theme_system.sql",
+    "columns": [
+      {
+        "column": "theme_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "theme_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "theme_name",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "description",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "theme_mode",
+        "type": "text",
+        "nullable": false,
+        "default": "'dark'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_background",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_hover",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_selected",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "page_background",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "surface_background",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "elevated_surface",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "table_header",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "border_color",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_color",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_hover",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_active",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "focus_ring",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "text_primary",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "text_secondary",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "danger_color",
+        "type": "admin.hex_color",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_system",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_active",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "theme_family_code",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_foreground",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_text",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_selected_text",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "link_color",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "input_background",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "success_color",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "success_background",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "warning_color",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "warning_background",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "info_color",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "info_background",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "danger_foreground",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "disabled_text",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "disabled_background",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "based_on_theme_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.themes(theme_id)"
+      },
+      {
+        "column": "application_codes",
+        "type": "text[]",
+        "nullable": false,
+        "default": "'{}'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "style_variant",
+        "type": "text",
+        "nullable": false,
+        "default": "'standard'",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint themes_system_has_no_org check (is_system = (organization_id is null))",
+      "themes_created_by_auth_user_id_fkey: FOREIGN KEY (created_by_auth_user_id) references auth.users (id) on delete set null",
+      "themes_style_variant_check: CHECK (style_variant in ('standard', 'glass', 'elevated', 'outline', 'tonal', 'aurora'))",
+      "themes_application_codes_check: CHECK (array_position(application_codes, null) is null and not ('' = any(application_codes)) and not ('ALL' = any(application_codes)))",
+      "themes_token_hex_check: CHECK ( (primary_foreground is null or primary_foreground ~ '^#[0-9A-Fa-f]{6}$') and (sidebar_text is null or sidebar_text ~ '^#[0-9A-Fa-f]{6}$') and (sidebar_selected_text is null or sidebar_selected_text ~ '^#[0-9A",
+      "themes_family_code_check: CHECK (theme_family_code is null or theme_family_code ~ '^[A-Z][A-Z0-9_]*$')",
+      "themes_system_scope_check: CHECK (is_system = (organization_id is null))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.user_activation_event",
+    "source": "migration",
+    "defined_in": "20260927201600_d1_identity_request_integrity.sql",
+    "columns": [
+      {
+        "column": "user_activation_event_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "app_user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "event_type",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "user_activation_event_event_type_check: CHECK (event_type = any (array['INVITATION_CREATED','INVITATION_RESENT','INVITATION_CANCELLED','INVITATION_OPENED','ACTIVATED','ACCOUNT_DISABLED','PASSWORD_SET_BY_ADMIN']))",
+      "user_activation_event_auth_user_id_fkey: FOREIGN KEY (auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.user_creation_request",
+    "source": "live-structure-snapshot",
+    "defined_in": "05_admin_tables.sql",
+    "columns": [
+      {
+        "column": "user_creation_request_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "requested_organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_application_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_role_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "first_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "personal_email",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "work_email",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "phone",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "address",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "manager_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_start_date",
+        "type": "\"date\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_by_user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "approved_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "approved_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rejected_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rejection_reason",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "provisioned_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "provisioned_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_app_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'Draft'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"chk_user_creation_request_rejection_reason\" CHECK (((\"status\" <> 'Rejected'::\"text\") OR ((\"rejection_reason\" IS NOT NULL) AND (\"btrim\"(\"rejection_reason\") <> ''::\"text\"))))",
+      "CONSTRAINT \"chk_user_creation_request_status\" CHECK ((\"status\" = ANY (ARRAY['Draft'::\"text\", 'Submitted'::\"text\", 'Approved'::\"text\", 'Rejected'::\"text\", 'Provisioned'::\"text\", 'Invitation Sent'::\"text\", 'Activated'::\"text\", 'Retired'::\"tex",
+      "user_creation_request_pkey: PRIMARY KEY (\"user_creation_request_id\")",
+      "user_creation_request_approved_by_user_id_fkey: FOREIGN KEY (\"approved_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_creation_request_created_app_user_id_fkey: FOREIGN KEY (\"created_app_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_creation_request_manager_user_id_fkey: FOREIGN KEY (\"manager_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_creation_request_provisioned_by_user_id_fkey: FOREIGN KEY (\"provisioned_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_creation_request_rejected_by_user_id_fkey: FOREIGN KEY (\"rejected_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_creation_request_requested_application_id_fkey: FOREIGN KEY (\"requested_application_id\") REFERENCES \"core\".\"application\"(\"application_id\")",
+      "user_creation_request_requested_by_user_id_fkey: FOREIGN KEY (\"requested_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_creation_request_requested_organization_id_fkey: FOREIGN KEY (\"requested_organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "user_creation_request_requested_role_id_fkey: FOREIGN KEY (\"requested_role_id\") REFERENCES \"core\".\"role\"(\"role_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot",
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.user_creation_request_assignment",
+    "source": "migration",
+    "defined_in": "20260927201600_d1_identity_request_integrity.sql",
+    "columns": [
+      {
+        "column": "user_creation_request_assignment_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "user_creation_request_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.user_creation_request(user_creation_request_id)"
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.application(application_id)"
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.role(role_id)"
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint uq_user_creation_request_assignment_pair unique (user_creation_request_id, organization_id, application_id, role_id)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.user_creation_request_status_history",
+    "source": "migration",
+    "defined_in": "20260927201600_d1_identity_request_integrity.sql",
+    "columns": [
+      {
+        "column": "user_creation_request_status_history_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "user_creation_request_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.user_creation_request(user_creation_request_id)"
+      },
+      {
+        "column": "previous_status",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "next_status",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "changed_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "changed_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "correlation_id",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "changed_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint chk_user_creation_request_status_history_next check ( next_status in ('Draft', 'Submitted', 'Approved', 'Rejected', 'Provisioned', 'Invitation Sent', 'Invitation Cancelled', 'Activated', 'Retired') )",
+      "user_creation_request_status_history_changed_by_auth_user_id_fk: FOREIGN KEY (changed_by_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "admin.user_invitation",
+    "source": "migration",
+    "defined_in": "20260927201600_d1_identity_request_integrity.sql",
+    "columns": [
+      {
+        "column": "user_invitation_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "app_user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "token_hash",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "expires_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "opened_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "used_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "cancelled_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "superseded_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint chk_user_invitation_expiry check (expires_at > created_at)",
+      "user_invitation_auth_user_id_fkey: FOREIGN KEY (auth_user_id) references auth.users (id) on delete set null",
+      "user_invitation_created_by_auth_user_id_fkey: FOREIGN KEY (created_by_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "core.access_change_audit",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "access_change_audit_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "action",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "target_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "previous_role_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'::bigint[]",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "resulting_role_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'::bigint[]",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_ids",
+        "type": "bigint[]",
+        "nullable": false,
+        "default": "'{}'::bigint[]",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_created",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_reactivated",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_deactivated",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rows_unchanged",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"access_change_audit_action_check\" CHECK ((\"action\" = ANY (ARRAY['ASSIGN'::\"text\", 'REMOVE'::\"text\"])))",
+      "access_change_audit_pkey: PRIMARY KEY (\"access_change_audit_id\")",
+      "access_change_audit_actor_user_id_fkey: FOREIGN KEY (\"actor_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL",
+      "access_change_audit_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "access_change_audit_role_id_fkey: FOREIGN KEY (\"role_id\") REFERENCES \"core\".\"role\"(\"role_id\") ON DELETE SET NULL",
+      "access_change_audit_target_user_id_fkey: FOREIGN KEY (\"target_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.acl_restore_point",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "migration",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "table_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "grantee",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "privilege",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "change",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "recorded_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"acl_restore_point_change_check\" CHECK ((\"change\" = ANY (ARRAY['GRANTED'::\"text\", 'REVOKED'::\"text\"])))",
+      "acl_restore_point_pkey: PRIMARY KEY (\"migration\", \"table_name\", \"grantee\", \"privilege\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.app_user",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "email",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "first_name",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_name",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "profile_image_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "profile_image_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "auth_user_id",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "user_code",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "personal_email",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "work_email",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "phone",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "address",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "requested_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "activated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "expiry_date",
+        "type": "\"date\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "retired_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_login_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_logout_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "app_user_email_key: UNIQUE (\"email\")",
+      "app_user_pkey: PRIMARY KEY (\"user_id\")",
+      "uq_app_user_user_code: UNIQUE (\"user_code\")",
+      "uq_app_user_user_org: UNIQUE (\"user_id\", \"organization_id\")",
+      "app_user_auth_user_id_fkey: FOREIGN KEY (\"auth_user_id\") REFERENCES \"auth\".\"users\"(\"id\") ON DELETE SET NULL",
+      "app_user_created_by_user_id_fkey: FOREIGN KEY (\"created_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "app_user_requested_by_user_id_fkey: FOREIGN KEY (\"requested_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "fk_user_organization: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.application",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "parent_application_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_description",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "logo_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "logo_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "watermark_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "watermark_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "route",
+        "type": "character varying(2000)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_order",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_navigable",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "application_application_code_key: UNIQUE (\"application_code\")",
+      "application_pkey: PRIMARY KEY (\"application_id\")",
+      "fk_application_parent: FOREIGN KEY (\"parent_application_id\") REFERENCES \"core\".\"application\"(\"application_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.application_interface",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "interface_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "module_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "parent_interface_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_description",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "icon_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "icon_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_type",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "route",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "component_key",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_navigable",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_order",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"application_interface_route_length_ck\" CHECK (((\"route\" IS NULL) OR (\"char_length\"(\"route\") <= 2000)))",
+      "application_interface_pkey: PRIMARY KEY (\"interface_id\")",
+      "fk_application_interface_parent: FOREIGN KEY (\"parent_interface_id\") REFERENCES \"core\".\"application_interface\"(\"interface_id\")",
+      "fk_interface_application: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\")",
+      "fk_interface_module: FOREIGN KEY (\"module_id\") REFERENCES \"core\".\"application_module\"(\"module_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.application_module",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "module_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "module_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "module_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "module_description",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "parent_module_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "icon_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "icon_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "route",
+        "type": "character varying(2000)",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_order",
+        "type": "integer",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_navigable",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "application_module_pkey: PRIMARY KEY (\"module_id\")",
+      "fk_application_module_parent: FOREIGN KEY (\"parent_module_id\") REFERENCES \"core\".\"application_module\"(\"module_id\")",
+      "fk_module_application: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.city",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "city_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "state_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "city_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "city_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "city_pkey: PRIMARY KEY (\"city_id\")",
+      "fk_city_state: FOREIGN KEY (\"state_id\") REFERENCES \"core\".\"state\"(\"state_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.country",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "country_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "country_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "country_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "flag_image_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "flag_image_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "country_country_code_key: UNIQUE (\"country_code\")",
+      "country_pkey: PRIMARY KEY (\"country_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.event",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "action",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "entity_table",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "entity_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reason",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "occurred_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "event_pkey: PRIMARY KEY (\"id\")",
+      "fk_event_actor_user_id: FOREIGN KEY (\"actor_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "fk_event_organization_id: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.impersonation_audit",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "impersonation_audit_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "session_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "initiator_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "target_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reason",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_scope",
+        "type": "\"jsonb\"",
+        "nullable": false,
+        "default": "'[]'::\"jsonb\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "start_time",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "end_time",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "outcome",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'STARTED'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"impersonation_audit_end_after_start\" CHECK (((\"end_time\" IS NULL) OR (\"end_time\" >= \"start_time\")))",
+      "CONSTRAINT \"impersonation_audit_not_self\" CHECK ((\"initiator_user_id\" <> \"target_user_id\"))",
+      "CONSTRAINT \"impersonation_audit_outcome_check\" CHECK ((\"outcome\" = ANY (ARRAY['STARTED'::\"text\", 'ENDED'::\"text\", 'REVOKED'::\"text\", 'EXPIRED'::\"text\", 'ERROR'::\"text\"])))",
+      "CONSTRAINT \"impersonation_audit_reason_not_blank\" CHECK ((\"length\"(\"btrim\"(\"reason\")) > 0))",
+      "impersonation_audit_pkey: PRIMARY KEY (\"impersonation_audit_id\")",
+      "impersonation_audit_session_id_key: UNIQUE (\"session_id\")",
+      "impersonation_audit_initiator_user_id_fkey: FOREIGN KEY (\"initiator_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL",
+      "impersonation_audit_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "impersonation_audit_target_user_id_fkey: FOREIGN KEY (\"target_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.installation_state",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "singleton",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "setup_completed",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "completed_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "completed_by_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"installation_state_singleton\" CHECK (\"singleton\")",
+      "installation_state_pkey: PRIMARY KEY (\"singleton\")",
+      "installation_state_completed_by_user_id_fkey: FOREIGN KEY (\"completed_by_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.organization",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "parent_organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_tax_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "country_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "state_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "city_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "establishment_date",
+        "type": "\"date\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_symbol",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "address",
+        "type": "character varying(2000)",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "logo_path",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_color",
+        "type": "character varying(20)",
+        "nullable": true,
+        "default": "'#14213D'::character varying",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "secondary_color",
+        "type": "character varying(20)",
+        "nullable": true,
+        "default": "'#FFFFFF'::character varying",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "accent_color",
+        "type": "character varying(20)",
+        "nullable": true,
+        "default": "'#2563EB'::character varying",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "logo_updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_order",
+        "type": "integer",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_type",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": "'OPERATING_ENTITY'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"chk_organization_display_order_positive\" CHECK ((\"display_order\" > 0))",
+      "CONSTRAINT \"chk_organization_type\" CHECK ((\"organization_type\" = 'OPERATING_ENTITY'::\"text\"))",
+      "organization_organization_code_key: UNIQUE (\"organization_code\")",
+      "organization_pkey: PRIMARY KEY (\"organization_id\")",
+      "fk_organization_city: FOREIGN KEY (\"city_id\") REFERENCES \"core\".\"city\"(\"city_id\")",
+      "fk_organization_country: FOREIGN KEY (\"country_id\") REFERENCES \"core\".\"country\"(\"country_id\")",
+      "fk_organization_parent: FOREIGN KEY (\"parent_organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "fk_organization_state: FOREIGN KEY (\"state_id\") REFERENCES \"core\".\"state\"(\"state_id\")",
+      "organization_created_by_fkey: FOREIGN KEY (\"created_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "organization_updated_by_fkey: FOREIGN KEY (\"updated_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.organization_application",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "organization_application_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "provisioned_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "provisioned_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_default",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "launch_settings",
+        "type": "\"jsonb\"",
+        "nullable": false,
+        "default": "'{}'::\"jsonb\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_application_pkey: PRIMARY KEY (\"organization_application_id\")",
+      "organization_application_unique: UNIQUE (\"organization_id\", \"application_id\")",
+      "uq_organization_application_pair: UNIQUE (\"organization_id\", \"application_id\")",
+      "organization_application_application_fk: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\") ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "organization_application_organization_fk: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\") ON UPDATE RESTRICT ON DELETE RESTRICT"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.organization_location",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "legal_entity_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "parent_location_id",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "location_code",
+        "type": "\"public\".\"citext\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "location_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "location_type",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "country_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "state_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "city_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "address_line1",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'ACTIVE'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_location_pkey: PRIMARY KEY (\"id\")",
+      "fk_organization_location_city_id: FOREIGN KEY (\"city_id\") REFERENCES \"core\".\"city\"(\"city_id\")",
+      "fk_organization_location_country_id: FOREIGN KEY (\"country_id\") REFERENCES \"core\".\"country\"(\"country_id\")",
+      "fk_organization_location_legal_entity_id: FOREIGN KEY (\"legal_entity_id\") REFERENCES \"mfin\".\"legal_entity\"(\"id\")",
+      "fk_organization_location_organization_id: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "fk_organization_location_parent_location_id: FOREIGN KEY (\"parent_location_id\") REFERENCES \"core\".\"organization_location\"(\"id\")",
+      "fk_organization_location_state_id: FOREIGN KEY (\"state_id\") REFERENCES \"core\".\"state\"(\"state_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.organization_role",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "organization_role_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_role_pkey: PRIMARY KEY (\"organization_role_id\")",
+      "organization_role_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\") ON DELETE CASCADE",
+      "organization_role_role_id_fkey: FOREIGN KEY (\"role_id\") REFERENCES \"core\".\"role\"(\"role_id\") ON DELETE CASCADE"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.organization_theme_settings",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "theme_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "organization_theme_settings_pkey: PRIMARY KEY (\"organization_id\")",
+      "organization_theme_settings_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "organization_theme_settings_theme_id_fkey: FOREIGN KEY (\"theme_id\") REFERENCES \"core\".\"themes\"(\"theme_id\")",
+      "organization_theme_settings_updated_by_fkey: FOREIGN KEY (\"updated_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.password_admin_audit",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "password_admin_audit_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "actor_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "target_user_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "action",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"password_admin_audit_action_check\" CHECK ((\"action\" = 'SET_TEMPORARY_PASSWORD'::\"text\"))",
+      "password_admin_audit_pkey: PRIMARY KEY (\"password_admin_audit_id\")",
+      "password_admin_audit_actor_user_id_fkey: FOREIGN KEY (\"actor_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL",
+      "password_admin_audit_target_user_id_fkey: FOREIGN KEY (\"target_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE SET NULL"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.privilege",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "privilege_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "privilege_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "privilege_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "privilege_description",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "privilege_pkey: PRIMARY KEY (\"privilege_id\")",
+      "privilege_privilege_code_key: UNIQUE (\"privilege_code\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.role",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "parent_role_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_description",
+        "type": "character varying",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "role_pkey: PRIMARY KEY (\"role_id\")",
+      "role_role_code_key: UNIQUE (\"role_code\")",
+      "fk_role_parent: FOREIGN KEY (\"parent_role_id\") REFERENCES \"core\".\"role\"(\"role_id\")",
+      "role_application_fk: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\") ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "role_created_by_fkey: FOREIGN KEY (\"created_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "role_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "role_updated_by_fkey: FOREIGN KEY (\"updated_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.role_application",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "role_application_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "role_application_pkey: PRIMARY KEY (\"role_application_id\")",
+      "role_application_application_id_fkey: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\") ON DELETE CASCADE",
+      "role_application_role_id_fkey: FOREIGN KEY (\"role_id\") REFERENCES \"core\".\"role\"(\"role_id\") ON DELETE CASCADE"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.role_interface_privilege",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "role_interface_privilege_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "privilege_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effect",
+        "type": "character varying",
+        "nullable": false,
+        "default": "'ALLOW'::character varying",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"role_interface_privilege_effect_check\" CHECK (((\"effect\")::\"text\" = ANY ((ARRAY['ALLOW'::character varying, 'DENY'::character varying])::\"text\"[])))",
+      "role_interface_privilege_pkey: PRIMARY KEY (\"role_interface_privilege_id\")",
+      "role_interface_privilege_role_interface_privilege_key: UNIQUE (\"role_id\", \"interface_id\", \"privilege_id\")",
+      "fk_rip_interface: FOREIGN KEY (\"interface_id\") REFERENCES \"core\".\"application_interface\"(\"interface_id\")",
+      "fk_rip_privilege: FOREIGN KEY (\"privilege_id\") REFERENCES \"core\".\"privilege\"(\"privilege_id\")",
+      "fk_rip_role: FOREIGN KEY (\"role_id\") REFERENCES \"core\".\"role\"(\"role_id\")",
+      "role_interface_privilege_created_by_fkey: FOREIGN KEY (\"created_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "role_interface_privilege_updated_by_fkey: FOREIGN KEY (\"updated_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.state",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "state_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "country_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "state_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "state_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "state_pkey: PRIMARY KEY (\"state_id\")",
+      "fk_state_country: FOREIGN KEY (\"country_id\") REFERENCES \"core\".\"country\"(\"country_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.themes",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "theme_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "theme_code",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "theme_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "description",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "theme_mode",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'dark'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_background",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_hover",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "sidebar_selected",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "page_background",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "surface_background",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "elevated_surface",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "table_header",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "border_color",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_color",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_hover",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "primary_active",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "focus_ring",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "text_primary",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "text_secondary",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "danger_color",
+        "type": "\"core\".\"hex_color\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_system",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_active",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"themes_system_has_no_org\" CHECK ((\"is_system\" = (\"organization_id\" IS NULL)))",
+      "CONSTRAINT \"themes_theme_mode_check\" CHECK ((\"theme_mode\" = ANY (ARRAY['dark'::\"text\", 'light'::\"text\"])))",
+      "themes_pkey: PRIMARY KEY (\"theme_id\")",
+      "themes_created_by_fkey: FOREIGN KEY (\"created_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "themes_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.user_context",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "active_organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "active_application_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "user_context_pkey: PRIMARY KEY (\"user_id\")",
+      "user_context_active_application_id_fkey: FOREIGN KEY (\"active_application_id\") REFERENCES \"core\".\"application\"(\"application_id\") ON DELETE RESTRICT",
+      "user_context_active_organization_id_fkey: FOREIGN KEY (\"active_organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\") ON DELETE RESTRICT",
+      "user_context_user_id_fkey: FOREIGN KEY (\"user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE CASCADE"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.user_login_session",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "user_login_session_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "app_user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "session_id",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "login_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "logout_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "last_activity_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "ip_address",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "user_agent",
+        "type": "\"text\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "event_type",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'LOGIN'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "CONSTRAINT \"chk_user_login_session_event_type\" CHECK ((\"event_type\" = ANY (ARRAY['LOGIN'::\"text\", 'LOGOUT'::\"text\", 'ACTIVITY'::\"text\", 'SWITCH_ORGANIZATION'::\"text\", 'SWITCH_APPLICATION'::\"text\"])))",
+      "CONSTRAINT \"chk_user_login_session_logout_after_login\" CHECK (((\"logout_at\" IS NULL) OR (\"logout_at\" >= \"login_at\")))",
+      "user_login_session_pkey: PRIMARY KEY (\"user_login_session_id\")",
+      "user_login_session_app_user_id_fkey: FOREIGN KEY (\"app_user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\")",
+      "user_login_session_application_id_fkey: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\")",
+      "user_login_session_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.user_organization",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "user_organization_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_primary",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "assigned_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "assigned_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": "\"auth\".\"uid\"()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "user_organization_pkey: PRIMARY KEY (\"user_organization_id\")",
+      "user_organization_organization_id_fkey: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\") ON DELETE RESTRICT",
+      "user_organization_user_id_fkey: FOREIGN KEY (\"user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE CASCADE"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "core.user_role",
+    "source": "live-structure-snapshot",
+    "defined_in": "04_core_tables.sql",
+    "columns": [
+      {
+        "column": "user_role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "application_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "module_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "interface_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "user_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "role_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "assigned_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "assigned_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "activated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "user_role_pkey: PRIMARY KEY (\"user_role_id\")",
+      "fk_user_role_application: FOREIGN KEY (\"application_id\") REFERENCES \"core\".\"application\"(\"application_id\")",
+      "fk_user_role_interface: FOREIGN KEY (\"interface_id\") REFERENCES \"core\".\"application_interface\"(\"interface_id\")",
+      "fk_user_role_module: FOREIGN KEY (\"module_id\") REFERENCES \"core\".\"application_module\"(\"module_id\")",
+      "fk_user_role_organization: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")",
+      "fk_user_role_role: FOREIGN KEY (\"role_id\") REFERENCES \"core\".\"role\"(\"role_id\")",
+      "fk_user_role_user: FOREIGN KEY (\"user_id\") REFERENCES \"core\".\"app_user\"(\"user_id\") ON DELETE CASCADE",
+      "fk_user_role_user_org: FOREIGN KEY (\"user_id\", \"organization_id\") REFERENCES \"core\".\"app_user\"(\"user_id\", \"organization_id\") ON UPDATE CASCADE ON DELETE CASCADE",
+      "user_role_assigned_by_fkey: FOREIGN KEY (\"assigned_by\") REFERENCES \"core\".\"app_user\"(\"user_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  }
+]

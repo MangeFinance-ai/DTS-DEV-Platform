@@ -1,0 +1,3537 @@
+[
+  {
+    "function": "admin.fn_actor_display_names",
+    "args": "p_auth_user_ids uuid[]",
+    "returns": "table(auth_user_id uuid, display_name text, email text)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007206000_actor_display_names.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_admin_guard_app_error_code_prefix",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_01_app_error_registry_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_administration_employee_directory",
+    "args": "p_platform_wide boolean default false",
+    "returns": "table(employee_id uuid, employee_number text, auth_user_id uuid, organization_id bigint, organization_name text, email text, display_name text, first_name text, last_name text, employment_status text, status boolean, account_state text, profile_image_path text, profile_image_updated_at timestamptz, created_at timestamptz, updated_at timestamptz)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "migration",
+    "defined_in": "20261007200000_employee_directories.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_all_active_interfaces_as_grants",
+    "args": "\"p_organization_id\" bigint",
+    "returns": "TABLE(\"interface_id\" bigint, \"privilege_id\" bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930200000_root_tenant_read_only_and_org_onboarding.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_app_raise",
+    "args": "p_error_code text, p_context jsonb default '{}'::jsonb",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_01_app_error_registry_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_app_user_code_immutable",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260916160000_dts_core_mfin_identity_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_approve_user_creation_request",
+    "args": "p_request_id bigint",
+    "returns": "admin.user_creation_request",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007180000_uuid_native_user_requests.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_assert_identity_pair",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_assign_access",
+    "args": "p_auth_user_ids uuid[], p_organization_ids bigint[], p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007140000_uuid_native_access_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_auth_account_usable",
+    "args": "p_auth_user_id uuid",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007120000_current_identity_and_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_auth_user_is_active",
+    "args": "p_auth_user_id uuid",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_authorized_organizations",
+    "args": "",
+    "returns": "table(organization_id bigint, parent_organization_id bigint, organization_code character varying, organization_name character varying, status boolean, depth integer, scope_source text, anchor_organization_id bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_auto_provision_admin_for_interface",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "migration",
+    "defined_in": "20260909020000_bootstrap_full_access_provisioning.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_block_obsolete_mfinadmin_assignment",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007102000_temporary_test_users_cleanup.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_bootstrap_child_org_admin",
+    "args": "p_organization_id bigint, p_target_auth_user_id uuid, p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261021090000_fix_child_organization_admin_bootstrap.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_bootstrap_register_administrator",
+    "args": "p_auth_user_id uuid, p_email text, p_organization_id bigint, p_organization_code text, p_organization_name text, p_country_id bigint, p_state_id bigint, p_city_id bigint, p_first_name text, p_last_name text, p_display_name text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "migration",
+    "defined_in": "20260909020000_bootstrap_full_access_provisioning.sql",
+    "grants": [
+      "authenticated",
+      "service_role"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_bulk_selection_check",
+    "args": "p_ids uuid[], p_max integer",
+    "returns": "integer",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111092000_bulk_selected_decisions_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_caller_organization_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930280000_server_enforced_password_change_guard.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_caller_user_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260906150000_access_control_workspace.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_access_organization",
+    "args": "p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_create_role",
+    "args": "\"p_organization_id\" bigint, \"p_application_id\" bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930355000_role_governance_context_and_visibility.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_hard_delete_role",
+    "args": "p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930359000_role_hard_delete_dependency_oracle_fix.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_manage_role",
+    "args": "\"p_role_id\" bigint, \"p_privilege_code\" \"text\"",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930355000_role_governance_context_and_visibility.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_manage_role_interface_privilege",
+    "args": "\"p_role_id\" bigint, \"p_privilege_code\" \"text\"",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930355000_role_governance_context_and_visibility.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_manage_user_organization",
+    "args": "\"p_organization_id\" bigint, \"p_privilege_code\" \"text\"",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930200000_root_tenant_read_only_and_org_onboarding.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_reset_user_credentials",
+    "args": "p_target_auth_user_id uuid",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261009170000_reset_credentials_employee_exemption.sql",
+    "grants": [
+      "authenticated",
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_view_app_user",
+    "args": "p_target_user_id bigint, p_target_primary_organization_id bigint, p_interface_codes text[]",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "migration",
+    "defined_in": "20260930100000_subtree_app_user_visibility.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_view_role",
+    "args": "p_role_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930180000_role_state_location_authorization_repair.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_can_view_role_row",
+    "args": "\"p_role_id\" bigint, \"p_role_code\" \"text\", \"p_organization_id\" bigint, \"p_status\" boolean",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930360000_role_org_assignable_visibility_gate.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_cancel_invitations_for_inactive_user",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260926100000_secure_user_activation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_cleanup_membership_access",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261009150000_membership_cleanup_soft_deactivate.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_complete_organization_onboarding",
+    "args": "p_organization_code text, p_organization_name text, p_organization_type text, p_country_id bigint, p_state_id bigint, p_city_id bigint, p_time_zone text, p_currency_code text, p_currency_symbol text, p_application_ids bigint[]",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "migration",
+    "defined_in": "20260930350000_close_self_service_organization_onboarding.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_complete_organization_setup",
+    "args": "p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261021090000_fix_child_organization_admin_bootstrap.sql",
+    "grants": [
+      "authenticated",
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_create_app_user_profile",
+    "args": "p_auth_user_id uuid, p_organization_id bigint, p_email text, p_display_name text, p_first_name text DEFAULT NULL::text, p_last_name text DEFAULT NULL::text, p_role_id bigint DEFAULT NULL::bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_create_descendant_organization",
+    "args": "p_parent_organization_id bigint, p_organization_code text, p_organization_name text, p_organization_type text, p_country_id bigint, p_state_id bigint, p_city_id bigint, p_time_zone text, p_currency_code text, p_currency_symbol text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261020090000_default_administration_hub_on_organization_creation.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_create_login_profile",
+    "args": "p_auth_user_id uuid, p_organization_id bigint, p_login_email text, p_invitation_email text, p_work_email text, p_display_name text, p_first_name text, p_last_name text, p_phone text, p_account_state text default 'ACTIVE'",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930250000_onboarding_and_employee_provisioning.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_create_role_and_assign",
+    "args": "p_organization_id bigint, p_application_id bigint, p_role_code text, p_role_name text, p_role_description text, p_grants jsonb, p_auth_user_ids uuid[] DEFAULT NULL::uuid[]",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "FULL_ACCESS",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_create_tenant_organization",
+    "args": "p_organization_code text, p_organization_name text, p_organization_type text, p_country_id bigint, p_state_id bigint, p_city_id bigint, p_time_zone text, p_currency_code text, p_currency_symbol text",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260927200800_canonical_tenant_creation_and_attachment.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_current_identity_and_access",
+    "args": "p_organization_id bigint default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007120000_current_identity_and_access.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_current_user_role_codes",
+    "args": "",
+    "returns": "table(application_id bigint, role_code text)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_delete_organization_cascade",
+    "args": "p_organization_id bigint, p_confirmation text, p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "proposal",
+    "defined_in": "01_ats_hardening_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_disable_role_for_organization",
+    "args": "p_organization_id bigint, p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_display_name_for",
+    "args": "p_auth_user_id uuid, p_organization_id bigint default null",
+    "returns": "text",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_effective_interface_privileges",
+    "args": "p_auth_user_id uuid, p_organization_id bigint",
+    "returns": "table(interface_id bigint, privilege_id bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "FULL_ACCESS",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930280000_server_enforced_password_change_guard.sql",
+    "grants": [
+      "authenticated",
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_effective_organization_application",
+    "args": "p_organization_id bigint, p_application_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260929100100_effective_application_full_ancestor_ceiling.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_employee_status_permits_access",
+    "args": "p_status text",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007120000_current_identity_and_access.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_enable_role_for_organization",
+    "args": "p_organization_id bigint, p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_end_impersonation_session",
+    "args": "p_session_id uuid, p_outcome text DEFAULT 'ENDED'::text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_enforce_organization_root_invariant",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260927201500_organization_root_invariant.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_ensure_organization_application",
+    "args": "p_organization_id bigint, p_application_id bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930250000_onboarding_and_employee_provisioning.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_full_access_expansion_codes",
+    "args": "",
+    "returns": "text[]",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_global_admin_principal",
+    "args": "p_auth_user_id uuid",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007120000_current_identity_and_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_grant_application_admin_access",
+    "args": "p_organization_id bigint, p_application_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930220000_application_provisioning_admin_grant.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_grant_application_admin_access_core",
+    "args": "p_organization_id bigint, p_application_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007140000_uuid_native_access_management.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_hard_delete_role",
+    "args": "p_role_id bigint, p_confirmation text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_has_any_interface_privilege",
+    "args": "p_interface_codes text[], p_privilege_code text default 'READ'",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007220000_legacy_function_cleanup.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_has_interface_privilege_in_org",
+    "args": "p_organization_id bigint, p_interface_codes text[], p_privilege_code text default 'READ'::text",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_has_interface_privilege_in_org_or_ancestor",
+    "args": "p_organization_id bigint, p_interface_codes text[], p_privilege_code text default 'READ'",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930100000_subtree_app_user_visibility.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_impersonation_audit_for_session",
+    "args": "p_session_id uuid",
+    "returns": "table (impersonation_audit_id bigint, session_id uuid, initiator_auth_user_id uuid, target_auth_user_id uuid, organization_id bigint, reason text, effective_scope jsonb, start_time timestamptz, end_time timestamptz, outcome text)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261009120000_impersonation_audit_stub.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_impersonation_scope",
+    "args": "p_admin_auth_user_id uuid, p_target_auth_user_id uuid, p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_list",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [
+      "authenticated",
+      "service_role"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_oauth_begin",
+    "args": "p_state_hash text, p_organization_id bigint, p_provider_code text, p_auth_user_id uuid, p_code_verifier text, p_return_origin text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_oauth_take",
+    "args": "p_state_hash text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_record_check",
+    "args": "p_organization_id bigint, p_provider_code text, p_check_ok boolean, p_check_message text, p_config_patch jsonb",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_remove",
+    "args": "p_organization_id bigint, p_provider_code text",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_rotate_secret",
+    "args": "p_organization_id bigint, p_provider_code text, p_secret text",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_04_integrations_outlook_twilio_PROPOSED.sql",
+    "grants": [
+      "service_role"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_secret",
+    "args": "p_organization_id bigint, p_provider_code text",
+    "returns": "text",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_integration_store",
+    "args": "p_organization_id bigint, p_provider_code text, p_config jsonb, p_secret text, p_secret_hint text, p_connected_by uuid, p_check_ok boolean, p_check_message text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_is_active_app_user",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260906150000_access_control_workspace.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_confirmed_administrator",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_confirmed_administrator_at_provider_root",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930355000_role_governance_context_and_visibility.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_confirmed_administrator_in_org",
+    "args": "\"p_organization_id\" bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930210000_organization_lifecycle_status_and_deletion.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_organization_effectively_active",
+    "args": "p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930210000_organization_lifecycle_status_and_deletion.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_platform_protected_role",
+    "args": "p_role_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_ADMIN",
+      "WFO_ADMIN"
+    ],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930355000_role_governance_context_and_visibility.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_valid_role_interface",
+    "args": "p_role_id bigint, p_interface_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930353000_role_interface_application_scope_and_code_uniqueness.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_valid_user_organization",
+    "args": "p_auth_user_id uuid, p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_is_valid_user_role_assignment",
+    "args": "p_auth_user_id uuid, p_role_id bigint, p_organization_id bigint, p_application_id bigint, p_module_id bigint, p_interface_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_legacy_user_id_for",
+    "args": "p_auth_user_id uuid",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_mark_notifications_read",
+    "args": "p_ids bigint[] default null",
+    "returns": "int",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_notifications_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_may_impersonate_in_org",
+    "args": "p_auth_user_id uuid, p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_move_organization_sibling",
+    "args": "p_organization_id bigint, p_direction text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260926130000_platform_root_tenant_scope_boundary.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_my_notification_unread_count",
+    "args": "",
+    "returns": "int",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_notifications_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_my_notifications",
+    "args": "p_limit int default 20, p_before timestamptz default null",
+    "returns": "table ( notification_id bigint, organization_id bigint, application_code text, category text, title text, body text, link_route text, source_table text, source_id text, created_at timestamptz, read_at timestamptz )",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_notifications_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_notify",
+    "args": "p_user uuid, p_org bigint, p_app text, p_category text, p_title text, p_body text, p_route text, p_source_table text, p_source_id text",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_notifications_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_onboard_organization",
+    "args": "p_parent_organization_id bigint, p_organization_code text, p_organization_name text, p_organization_type text DEFAULT 'OPERATING_ENTITY'::text, p_country_id bigint DEFAULT NULL::bigint, p_state_id bigint DEFAULT NULL::bigint, p_city_id bigint DEFAULT NULL::bigint, p_time_zone text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930340000_forced_password_change_guard_gap_closure.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_active_admins",
+    "args": "p_organization_id bigint default null",
+    "returns": "table(auth_user_id uuid, organization_id bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_apply",
+    "args": "p_role_id bigint default null, p_interface_id bigint default null, p_privilege_id bigint default null, p_organization_id bigint default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_apply_soft",
+    "args": "p_role_id bigint default null, p_interface_id bigint default null, p_privilege_id bigint default null, p_organization_id bigint default null",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_covered_interfaces",
+    "args": "p_role_id bigint default null",
+    "returns": "table(role_id bigint, interface_id bigint, application_id bigint, module_id bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_excluded_interfaces",
+    "args": "",
+    "returns": "text[]",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_excluded_role_codes",
+    "args": "",
+    "returns": "text[]",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_is_protected_code",
+    "args": "p_role_code text, p_application_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_check_application",
+    "args": "p_application bigint, p_old_code text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_check_grant",
+    "args": "p_role bigint, p_interface bigint, p_privilege bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_check_org_role",
+    "args": "p_org bigint, p_role bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_check_role",
+    "args": "p_role bigint, p_code text, p_application bigint, p_organization bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_check_role_application",
+    "args": "p_role bigint, p_application bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_check_user_role",
+    "args": "p_user uuid, p_org bigint, p_role bigint, p_interface bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_fail",
+    "args": "p_detail text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_trg_application",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_trg_grant",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_trg_org_role",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_trg_role",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_trg_role_application",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_lock_trg_user_role",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031110000_org_admin_full_access_lock.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_privilege_ids",
+    "args": "",
+    "returns": "table(privilege_id bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_protected_roles",
+    "args": "",
+    "returns": "table(role_id bigint, role_code text, application_id bigint, is_org_admin_role boolean)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_target_grants",
+    "args": "p_role_id bigint default null, p_interface_id bigint default null, p_privilege_id bigint default null",
+    "returns": "table(role_id bigint, interface_id bigint, privilege_id bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_application",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_interface",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_org_application",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_privilege",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_role",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_user_organization",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_trg_user_role",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_org_admin_who",
+    "args": "p_role_id bigint default null, p_organization_id bigint default null",
+    "returns": "table(auth_user_id uuid, organization_id bigint, role_id bigint, is_org_admin_person boolean)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261031100000_org_admin_full_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_organization_deletion_impact",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930357000_organization_deletion_fail_closed_gate.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_organization_has_no_role_holders",
+    "args": "p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930200000_root_tenant_read_only_and_org_onboarding.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_organization_integration_drop_secret",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_03_integrations_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_organization_people",
+    "args": "p_organization_id bigint",
+    "returns": "table(auth_user_id uuid, employee_id uuid, employee_number text, display_name text, email text, employment_status text, status boolean, is_primary boolean, profile_image_path text, profile_image_updated_at timestamptz)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "migration",
+    "defined_in": "20261007205000_organization_people.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_organization_prevent_cycle",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260915120000_organization_hierarchy_integrity.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_organization_status_impact",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007160000_uuid_native_organizations.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_platform_initialized",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260908230000_bootstrap_org_choice_and_setup_token.sql",
+    "grants": [
+      "anon",
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_platform_root_organization_picker",
+    "args": "",
+    "returns": "TABLE(organization_id bigint, organization_name character varying, organization_code character varying, logo_path text, logo_updated_at timestamp with time zone, status boolean)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260927200600_provider_authority_rewire.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_pre_request_guard",
+    "args": "",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930280000_server_enforced_password_change_guard.sql",
+    "grants": [
+      "anon",
+      "authenticated",
+      "service_role",
+      "postgres",
+      "authenticator"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_preview_organization_deletion",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007160000_uuid_native_organizations.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_principal_can_access_organization",
+    "args": "p_auth_user_id uuid, p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007120000_current_identity_and_access.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_protect_fallback_theme",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260916000000_themes_admin_interface.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_protect_organization_application_scope",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260927201100_organization_application_entitlement.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_protect_organization_hierarchy",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007160000_uuid_native_organizations.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_protect_role_scope",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_protect_user_organization",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_provider_create_organization",
+    "args": "p_organization_code text, p_organization_name text, p_organization_type text, p_country_id bigint, p_state_id bigint, p_city_id bigint, p_time_zone text, p_currency_code text, p_currency_symbol text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261020090000_default_administration_hub_on_organization_creation.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_provider_organization_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260927200000_platform_provider_identity.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_provision_app_user_from_request",
+    "args": "p_request_id bigint, p_auth_user_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930305000_wfo_employee_auth_identity_model.sql",
+    "grants": [
+      "authenticated",
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_provision_employee_from_request",
+    "args": "p_request_id bigint, p_auth_user_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007180000_uuid_native_user_requests.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_provision_organization",
+    "args": "p_parent_organization_id bigint, p_organization_code text, p_organization_name text, p_organization_type text default 'OPERATING_ENTITY'::text, p_country_id bigint default null::bigint, p_state_id bigint default null::bigint, p_city_id bigint default null::bigint, p_time_zone text default null::text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930220000_application_provisioning_admin_grant.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_provisioning_diagnostics",
+    "args": "p_auth_user_id uuid, p_organization_id bigint DEFAULT NULL::bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_record_activity_ping",
+    "args": "p_session_id text, p_organization_id bigint, p_application_id bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_record_app_error_log",
+    "args": "p_correlation_id uuid, p_error_code text, p_client_context jsonb default '{}'::jsonb",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "admin_01_app_error_registry_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_record_auth_cleanup_result",
+    "args": "p_manifest_id bigint, p_results jsonb",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930210000_organization_lifecycle_status_and_deletion.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_record_login_event",
+    "args": "p_session_id text, p_organization_id bigint, p_application_id bigint",
+    "returns": "app_audit.user_login_session",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_record_logout_event",
+    "args": "p_session_id text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_reject_user_creation_request",
+    "args": "p_request_id bigint, p_reason text",
+    "returns": "admin.user_creation_request",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007180000_uuid_native_user_requests.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_remove_access",
+    "args": "p_auth_user_id uuid, p_organization_id bigint, p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007140000_uuid_native_access_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_request_organization_deletion",
+    "args": "p_organization_id bigint, p_confirmation text, p_reason text, p_force_cascade_with_business_data boolean default false",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930357000_organization_deletion_fail_closed_gate.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_retire_app_user",
+    "args": "p_user_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "migration",
+    "defined_in": "20260916160000_dts_core_mfin_identity_and_views.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_retire_role",
+    "args": "p_role_id bigint, p_confirmation text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_role_assignable_in",
+    "args": "p_role_id bigint, p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260910120000_role_organization_scope.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_role_directory",
+    "args": "",
+    "returns": "table ( role_id bigint, role_code text, role_name text, role_description text, organization_id bigint, organization_name text, application_id bigint, application_name text, status boolean, scope text, is_protected boolean, can_view boolean, can_edit boolean, can_assign boolean, can_delete boolean, unavailable_reason text, is_root_context boolean )",
+    "security_definer": true,
+    "interface_codes": [
+      "ROOT_ONLY"
+    ],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930360000_role_org_assignable_visibility_gate.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_role_grants_scope_ok",
+    "args": "p_role_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260913185000_fix_role_scope_authorization.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_role_retirement_preview",
+    "args": "p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930356000_role_retirement.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_role_within_caller_authority",
+    "args": "p_role_id bigint, p_organization_id bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "FULL_ACCESS",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20260930300000_wfo_employee_profile_foundation.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_root_organization_owner_contacts",
+    "args": "",
+    "returns": "TABLE(organization_id bigint, organization_name text, organization_code text, auth_user_id uuid, display_name text, email text, designated_at timestamp with time zone)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007160000_uuid_native_organizations.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_save_organization_application",
+    "args": "p_organization_application_id uuid, p_organization_id bigint, p_application_id bigint, p_status boolean, p_is_default boolean, p_provisioned_at timestamptz, p_launch_settings jsonb",
+    "returns": "setof admin.organization_application",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930340000_forced_password_change_guard_gap_closure.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_save_role_grants",
+    "args": "p_role_id bigint, p_insert jsonb, p_delete_ids bigint[]",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "FULL_ACCESS",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007150000_uuid_native_role_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_session_account_usable",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_session_must_change_password",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930280000_server_enforced_password_change_guard.sql",
+    "grants": [
+      "anon",
+      "authenticated",
+      "service_role",
+      "postgres",
+      "authenticator"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_set_organization_logo",
+    "args": "p_organization_id bigint, p_logo_path text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261113110000_organization_logo_setter_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "admin.fn_set_organization_owner_designation",
+    "args": "p_organization_id bigint, p_auth_user_id uuid, p_status boolean",
+    "returns": "admin.organization_owner_designation",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007160000_uuid_native_organizations.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_set_organization_status",
+    "args": "p_organization_id bigint, p_status boolean, p_reason text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007160000_uuid_native_organizations.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_set_role_org_assignable",
+    "args": "p_role_id bigint, p_assignable boolean",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930300000_wfo_employee_profile_foundation.sql",
+    "grants": [
+      "authenticated",
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_set_user_organization_membership_status",
+    "args": "p_auth_user_id uuid, p_organization_id bigint, p_status boolean",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007140000_uuid_native_access_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_set_user_role_assignment_status",
+    "args": "p_auth_user_id uuid, p_organization_id bigint, p_role_id bigint, p_status boolean",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007140000_uuid_native_access_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_signup_register_user",
+    "args": "p_auth_user_id uuid, p_email text, p_first_name text, p_last_name text",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260925100000_self_service_signup_and_onboarding.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_stamp_org_theme_settings_audit",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_stamp_theme_audit",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_start_impersonation_session",
+    "args": "p_target_auth_user_id uuid, p_organization_id bigint, p_reason text",
+    "returns": "uuid",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_submit_user_creation_request",
+    "args": "p_requested_organization_id bigint, p_requested_application_id bigint, p_requested_role_id bigint, p_first_name text, p_last_name text, p_display_name text, p_personal_email text, p_work_email text, p_phone text, p_address text, p_manager_auth_user_id uuid, p_requested_start_date date, p_requesting_",
+    "returns": "admin.user_creation_request",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007180000_uuid_native_user_requests.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_submit_user_creation_request_with_assignments",
+    "args": "p_first_name text, p_last_name text, p_display_name text, p_personal_email text, p_work_email text, p_phone text, p_address text, p_manager_auth_user_id uuid, p_requested_start_date date, p_assignments jsonb",
+    "returns": "admin.user_creation_request",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007180000_uuid_native_user_requests.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_switch_application",
+    "args": "p_application_id bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_switch_organization",
+    "args": "p_organization_id bigint",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_sync_employee_auth_user_id",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260930230000_auth_uuid_identity_core.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_sync_global_role_enablement",
+    "args": "p_role_id bigint",
+    "returns": "integer",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261009140000_global_role_auto_enablement.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_sync_role_holders",
+    "args": "p_role_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "migration",
+    "defined_in": "20261007140000_uuid_native_access_management.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_tenant_root_organization_id",
+    "args": "p_organization_id bigint",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260927200700_organization_hierarchy_write_safety.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_trg_sync_global_role",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261009140000_global_role_auto_enablement.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_trg_sync_global_roles_for_application",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261009140000_global_role_auto_enablement.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_update_own_profile",
+    "args": "p_first_name text, p_last_name text, p_display_name text, p_profile_image_path text, p_profile_image_updated_at timestamp with time zone",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007170000_uuid_native_session_context.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_user_creation_request_record_status_history",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007180000_uuid_native_user_requests.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_user_creation_request_touch_updated_at",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20260916120000_user_creation_request.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_user_holds_admin_role",
+    "args": "p_auth_user_id uuid",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [
+      "postgres"
+    ],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_validate_theme_assignment",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261027100000_theme_engine_columns.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "admin.fn_validate_user_role_assignment",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "migration",
+    "defined_in": "20261007130000_uuid_native_foundation.sql",
+    "grants": [],
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "function": "core.current_active_organization_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.current_user_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_app_user_code_immutable",
+    "args": "",
+    "returns": "\"trigger\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_approve_user_creation_request",
+    "args": "\"p_request_id\" bigint",
+    "returns": "\"admin\".\"user_creation_request\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_assign_access",
+    "args": "\"p_user_ids\" bigint[], \"p_organization_ids\" bigint[], \"p_role_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_auto_provision_admin_for_interface",
+    "args": "",
+    "returns": "\"trigger\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_bootstrap_register_administrator",
+    "args": "\"p_auth_user_id\" \"uuid\", \"p_email\" \"text\", \"p_organization_id\" bigint, \"p_organization_code\" \"text\", \"p_organization_name\" \"text\", \"p_country_id\" bigint, \"p_state_id\" bigint, \"p_city_id\" bigint, \"p_first_name\" \"text\", \"p_last_name\" \"text\", \"p_display_name\" \"text\"",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "FULL_ACCESS"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_caller_organization_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_caller_user_id",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_can_view_app_user",
+    "args": "\"p_target_user_id\" bigint, \"p_target_primary_organization_id\" bigint, \"p_interface_codes\" \"text\"[]",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_create_role_and_assign",
+    "args": "\"p_role_code\" \"text\", \"p_role_name\" \"text\", \"p_role_description\" \"text\", \"p_grants\" \"jsonb\", \"p_user_ids\" bigint[], \"p_organization_ids\" bigint[]",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_current_user_role_codes",
+    "args": "",
+    "returns": "TABLE(\"application_id\" bigint, \"role_code\" \"text\")",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_effective_interface_privileges",
+    "args": "\"p_user_id\" bigint, \"p_organization_id\" bigint",
+    "returns": "TABLE(\"interface_id\" bigint, \"privilege_id\" bigint)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE",
+      "DELETE",
+      "FULL_ACCESS",
+      "READ",
+      "UPDATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_end_impersonation_session",
+    "args": "\"p_session_id\" \"uuid\", \"p_outcome\" \"text\" DEFAULT 'ENDED'::\"text\"",
+    "returns": "\"void\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_has_any_interface_privilege",
+    "args": "\"p_interface_codes\" \"text\"[], \"p_privilege_code\" \"text\" DEFAULT 'READ'::\"text\"",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_has_interface_privilege_in_org",
+    "args": "\"p_organization_id\" bigint, \"p_interface_codes\" \"text\"[], \"p_privilege_code\" \"text\" DEFAULT 'READ'::\"text\"",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_impersonation_scope",
+    "args": "\"p_admin_user_id\" bigint, \"p_target_user_id\" bigint, \"p_organization_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_is_active_app_user",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_is_confirmed_administrator",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_move_organization_sibling",
+    "args": "\"p_organization_id\" bigint, \"p_direction\" \"text\"",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_organization_prevent_cycle",
+    "args": "",
+    "returns": "\"trigger\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_platform_initialized",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_provision_app_user_from_request",
+    "args": "\"p_request_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_record_activity_ping",
+    "args": "\"p_session_id\" \"text\", \"p_organization_id\" bigint, \"p_application_id\" bigint",
+    "returns": "\"void\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_record_login_event",
+    "args": "\"p_session_id\" \"text\", \"p_organization_id\" bigint, \"p_application_id\" bigint",
+    "returns": "\"core\".\"user_login_session\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_record_logout_event",
+    "args": "\"p_session_id\" \"text\"",
+    "returns": "\"void\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_reject_user_creation_request",
+    "args": "\"p_request_id\" bigint, \"p_reason\" \"text\"",
+    "returns": "\"admin\".\"user_creation_request\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_remove_access",
+    "args": "\"p_user_id\" bigint, \"p_organization_id\" bigint, \"p_role_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_retire_app_user",
+    "args": "\"p_user_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_role_assignable_in",
+    "args": "\"p_role_id\" bigint, \"p_organization_id\" bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_role_grants_scope_ok",
+    "args": "\"p_role_id\" bigint",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_save_organization_application",
+    "args": "\"p_organization_application_id\" \"uuid\", \"p_organization_id\" bigint, \"p_application_id\" bigint, \"p_status\" boolean, \"p_is_default\" boolean, \"p_provisioned_at\" timestamp with time zone, \"p_launch_settings\" \"jsonb\"",
+    "returns": "SETOF \"core\".\"organization_application\"",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_save_role_grants",
+    "args": "\"p_role_id\" bigint, \"p_insert\" \"jsonb\", \"p_delete_ids\" bigint[]",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_stamp_org_theme_settings_audit",
+    "args": "",
+    "returns": "\"trigger\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_stamp_theme_audit",
+    "args": "",
+    "returns": "\"trigger\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_start_impersonation_session",
+    "args": "\"p_target_user_id\" bigint, \"p_organization_id\" bigint, \"p_reason\" \"text\"",
+    "returns": "\"uuid\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_submit_user_creation_request",
+    "args": "\"p_requested_organization_id\" bigint, \"p_requested_application_id\" bigint, \"p_requested_role_id\" bigint, \"p_first_name\" \"text\", \"p_last_name\" \"text\", \"p_display_name\" \"text\", \"p_personal_email\" \"text\", \"p_work_email\" \"text\", \"p_phone\" \"text\", \"p_address\" \"text\", \"p_manager_user_id\" bigint, \"p_reques",
+    "returns": "\"admin\".\"user_creation_request\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_switch_application",
+    "args": "\"p_application_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_switch_organization",
+    "args": "\"p_organization_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_sync_role_holders",
+    "args": "\"p_role_id\" bigint",
+    "returns": "\"jsonb\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_update_own_profile",
+    "args": "\"p_first_name\" \"text\", \"p_last_name\" \"text\", \"p_display_name\" \"text\", \"p_profile_image_path\" \"text\", \"p_profile_image_updated_at\" timestamp with time zone",
+    "returns": "\"void\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.fn_user_creation_request_touch_updated_at",
+    "args": "",
+    "returns": "\"trigger\"",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "function": "core.is_current_user_admin",
+    "args": "",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "live-structure-snapshot",
+    "defined_in": "10_functions_triggers_and_views.sql",
+    "grants": [],
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  }
+]
